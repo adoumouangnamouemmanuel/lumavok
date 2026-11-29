@@ -1,22 +1,26 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Newsreader } from 'next/font/google'
-import { GeistSans } from 'geist/font/sans'
+import { Poppins, League_Spartan } from 'next/font/google'
 import '../globals.css'
 import { Navbar } from '@/components/site/navbar'
 import { Footer } from '@/components/site/footer'
 import { ScrollToTop } from '@/components/site/scroll-to-top'
 import { ThemeProvider } from '@/components/theme-provider'
-import { NextIntlClientProvider } from 'next-intl'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 
-const newsreader = Newsreader({
-  variable: '--font-newsreader',
+const poppins = Poppins({
+  variable: '--font-poppins',
   subsets: ['latin'],
-  style: ['normal', 'italic'],
-  weight: ['300', '400', '500'],
+  weight: ['300', '400', '500', '600', '700'],
+})
+
+const leagueSpartan = League_Spartan({
+  variable: '--font-league-spartan',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
 })
 
 export const metadata: Metadata = {
@@ -41,7 +45,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>
 }>) {
   const { locale } = await params;
-  if (!routing.locales.includes(locale as any)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
@@ -50,7 +54,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${GeistSans.variable} ${newsreader.variable}`}
+      className={`${poppins.variable} ${leagueSpartan.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

@@ -67,7 +67,7 @@ export function FeaturedProjects() {
               >
                 <div className="flex flex-col gap-3">
                   <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors group-hover:text-primary">
-                    {String(i + 1).padStart(2, '0')} // {p.category}
+                    {String(i + 1).padStart(2, '0')} {'//'} {p.category}
                   </span>
                   <h3 className="text-3xl font-extrabold uppercase tracking-tight text-foreground/50 transition-all duration-500 group-hover:translate-x-4 group-hover:text-foreground md:text-4xl lg:text-5xl">
                     {p.title}

@@ -1,0 +1,10 @@
+# Machine-specific editor and MCP configuration
+.vscode/
+.cursor/mcp.json
+.gemini/
+
+# Local secrets and generated artifacts
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

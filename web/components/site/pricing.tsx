@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 type Plan = {

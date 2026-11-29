@@ -6,35 +6,35 @@ import { useState, useEffect } from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { ModeToggle } from '@/components/site/mode-toggle'
 
+import Image from 'next/image'
+
 function Logo({ isScrolled }: { isScrolled: boolean }) {
   return (
     <Link href="/#accueil" className="flex items-center gap-3">
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 34 34"
-        fill="none"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <path
-          d="M5 5 L17 17 L5 29"
-          stroke="oklch(0.78 0.09 200)"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+      <div className="relative h-14 w-32 sm:w-40 xl:w-56">
+        {/* Logo for Dark Backgrounds */}
+        <Image
+          src="/lumavok-logo-light-transparent.png"
+          alt="Lumavok Logo"
+          fill
+          sizes="(min-width: 1280px) 224px, (min-width: 640px) 160px, 128px"
+          className={`object-contain object-left ${
+            isScrolled ? 'hidden dark:block' : 'block'
+          }`}
+          priority
         />
-        <path
-          d="M29 5 L17 17 L29 29"
-          stroke="oklch(0.7 0.1 320)"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        {/* Logo for Light Backgrounds */}
+        <Image
+          src="/lumavok-logo-dark-transparent.png"
+          alt="Lumavok Logo"
+          fill
+          sizes="(min-width: 1280px) 224px, (min-width: 640px) 160px, 128px"
+          className={`object-contain object-left ${
+            isScrolled ? 'block dark:hidden' : 'hidden'
+          }`}
+          priority
         />
-      </svg>
-      <span className={`text-lg font-extrabold uppercase tracking-[0.18em] ${isScrolled ? 'text-foreground' : 'text-white'}`}>
-        Lumavok
-      </span>
+      </div>
     </Link>
   )
 }
@@ -49,7 +49,7 @@ function LanguageSwitcher({ isScrolled }: { isScrolled: boolean }) {
   return (
     <a
       href={`/${nextLocale}${pathname === '/' ? '' : pathname}`}
-      className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+      className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-heading font-bold transition-colors ${
         isScrolled
           ? 'bg-secondary text-foreground hover:bg-foreground hover:text-background'
           : 'bg-white/10 text-white hover:bg-white hover:text-black'
@@ -69,7 +69,6 @@ export function Navbar() {
   const links = [
     { label: t('about'), href: '/#a-propos' },
     { label: t('services'), href: '/#services' },
-    { label: t('projects'), href: '/projets' },
     { label: t('method'), href: '/#processus' },
     { label: t('pricing'), href: '/#tarifs' },
     { label: t('team'), href: '/#equipe' },
@@ -126,7 +125,7 @@ export function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className={`text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
+                className={`text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors ${
                   isScrolled
                     ? 'text-muted-foreground hover:text-foreground'
                     : 'text-white/70 hover:text-white'
@@ -143,7 +142,7 @@ export function Navbar() {
           <ModeToggle scrolled={isScrolled} />
           <Link
             href="/#contact"
-            className={`hidden rounded-full border px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors sm:inline-block ${
+            className={`hidden rounded-full border px-6 py-2.5 text-xs font-heading font-bold uppercase tracking-[0.14em] transition-colors sm:inline-block ${
               isScrolled
                 ? 'border-border text-foreground hover:bg-foreground hover:text-background'
                 : 'border-white/30 text-white hover:bg-white hover:text-black'
@@ -182,7 +181,7 @@ export function Navbar() {
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+                  className="block py-3 text-sm font-heading font-bold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {l.label}
                 </Link>

@@ -3,7 +3,6 @@ import { Intro } from "@/components/site/intro"
 import { Gallery } from "@/components/site/gallery"
 import { About } from "@/components/site/about"
 import { Services } from "@/components/site/services"
-import { FeaturedProjects } from "@/components/site/featured-projects"
 import { Process } from "@/components/site/process"
 import { Pricing } from "@/components/site/pricing"
 import { Stats } from "@/components/site/stats"
@@ -63,9 +62,6 @@ export default function Page() {
       <Stack z={40}>
         <Services />
       </Stack>
-      <Cover z={45}>
-        <FeaturedProjects />
-      </Cover>
       <Stack z={50}>
         <Process />
       </Stack>

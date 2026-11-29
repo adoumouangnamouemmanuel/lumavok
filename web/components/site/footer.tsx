@@ -1,9 +1,10 @@
 'use client'
 
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/routing'
-import { useRef, useState } from 'react'
+import Image from 'next/image'
+import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   InstagramIcon,
@@ -26,7 +27,6 @@ export function Footer() {
   const tValues = useTranslations('Values')
   const tServices = useTranslations('Services')
   const ref = useRef<HTMLElement>(null)
-  const [subscribed, setSubscribed] = useState(false)
   
   const cols = [
     {
@@ -97,13 +97,24 @@ export function Footer() {
           <div>
             <Link
               href="/#accueil"
-              className="flex items-center gap-2 text-2xl font-extrabold uppercase tracking-tight"
+              className="inline-block"
             >
-              <span
-                className="inline-block h-3 w-3 rounded-full bg-primary"
-                aria-hidden="true"
-              />
-              Lumavok
+              <div className="relative h-14 w-56">
+                <Image
+                  src="/lumavok-logo-light-transparent.png"
+                  alt="Lumavok Logo"
+                  fill
+                  sizes="224px"
+                  className="object-contain object-left hidden dark:block"
+                />
+                <Image
+                  src="/lumavok-logo-dark-transparent.png"
+                  alt="Lumavok Logo"
+                  fill
+                  sizes="224px"
+                  className="object-contain object-left block dark:hidden"
+                />
+              </div>
             </Link>
             <p className="mt-5 max-w-xs text-pretty text-sm leading-relaxed text-muted-foreground">
               {t('bio')}
