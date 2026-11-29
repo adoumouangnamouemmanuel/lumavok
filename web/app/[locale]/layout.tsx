@@ -23,11 +23,47 @@ const leagueSpartan = League_Spartan({
   weight: ['400', '500', '600', '700', '800'],
 })
 
-export const metadata: Metadata = {
-  title: 'Lumavok — Des solutions locales, des standards mondiaux',
-  description:
-    'Lumavok est un studio technologique africain porté par la jeunesse. Nous concevons des sites web, des applications, des systèmes d’IA et des produits numériques qui relient les personnes, les idées et les opportunités.',
-  generator: 'v0.app',
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+
+  const title = locale === 'en'
+    ? 'Lumavok — Local solutions, global standards'
+    : 'Lumavok — Des solutions locales, des standards mondiaux'
+  const description = locale === 'en'
+    ? 'Lumavok is a youth-led African technology studio. We build websites, applications, AI systems, and digital products that connect people, ideas, and opportunities.'
+    : 'Lumavok est un studio technologique africain porté par la jeunesse. Nous concevons des sites web, des applications, des systèmes d’IA et des produits numériques qui relient les personnes, les idées et les opportunités.'
+  const image = {
+    url: `/${locale}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: 'Lumavok — Local solutions. Global standards.',
+  }
+
+  return {
+    metadataBase: new URL('https://lumavok.com'),
+    title,
+    description,
+    openGraph: {
+      type: 'website',
+      siteName: 'Lumavok',
+      title,
+      description,
+      locale: locale === 'en' ? 'en_US' : 'fr_FR',
+      alternateLocale: locale === 'en' ? 'fr_FR' : 'en_US',
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
+    },
+  }
 }
 
 export const viewport: Viewport = {
