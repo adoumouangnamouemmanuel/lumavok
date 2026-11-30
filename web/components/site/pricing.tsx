@@ -57,7 +57,7 @@ export function Pricing() {
   const notes = t.raw('notes') as string[]
 
   return (
-    <section id="tarifs" className="relative bg-background py-24 md:py-40">
+    <section id="tarifs" className="relative scene scene-pricing bg-background py-24 md:py-40">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
