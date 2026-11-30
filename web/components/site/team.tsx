@@ -24,7 +24,7 @@ function MemberCard({ m, index, onClick }: { m: Member; index: number; onClick: 
           alt={`Portrait de ${m.name}`}
           fill
           sizes="(max-width: 640px) 270px, 320px"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
           loading={index < 2 ? 'eager' : 'lazy'}
           quality={80}
         />
@@ -87,7 +87,7 @@ export function Team() {
       role: t('m1_role'),
       country: t('m1_country'),
       flag: 'td',
-      img: '/images/team/dounia-pm.png',
+      img: '/images/team_original/dounia.webp',
       bio: t('m1_bio'),
       linkedin: 'https://www.linkedin.com/in/deubaybe-dounia/',
       email: 'successdouni.a@gmail.com',
@@ -97,7 +97,7 @@ export function Team() {
       role: t('m2_role'),
       country: t('m2_country'),
       flag: 'td',
-      img: '/images/team/emma-cto.png',
+      img: '/images/team_original/emma.webp',
       bio: t('m2_bio'),
       linkedin: 'https://www.linkedin.com/in/emmanueladoum',
       email: 'emmanuel.ouangnamou@gmail.com',
@@ -107,7 +107,7 @@ export function Team() {
       role: t('m3_role'),
       country: t('m3_country'),
       flag: 'bf',
-      img: '/images/team/clement-db.png',
+      img: '/images/team_original/clement.webp',
       bio: t('m3_bio'),
       linkedin: 'https://www.linkedin.com/in/clement-sampebgo/',
       email: 'cl.sampebgo@gmail.com',
@@ -117,7 +117,7 @@ export function Team() {
       role: t('m4_role'),
       country: t('m4_country'),
       flag: 'ne',
-      img: '/images/team/albert-eng.png',
+      img: '/images/soaliye.webp',
       bio: t('m4_bio'),
       linkedin: 'https://www.linkedin.com/in/kindo-soaliye-albert/',
       email: 'kindo.soaliye@gmail.com',
@@ -127,7 +127,7 @@ export function Team() {
       role: t('m5_role'),
       country: t('m5_country'),
       flag: 'cm',
-      img: '/images/team/claude-f.png',
+      img: '/images/team_original/claude.webp',
       bio: t('m5_bio'),
       linkedin: 'https://www.linkedin.com/in/claude-tomoh',
       email: 'claudetomo20@gmail.com',
@@ -137,7 +137,7 @@ export function Team() {
       role: t('m6_role'),
       country: t('m6_country'),
       flag: 'ne',
-      img: '/images/team/akim-cm.png',
+      img: '/images/team_original/akim.webp',
       bio: t('m6_bio'),
       linkedin: 'https://www.linkedin.com/in/abdoul-akim',
       email: 'abdoul.akeem998@gmail.com',
@@ -167,7 +167,7 @@ export function Team() {
 
   return (
     <section id="equipe" ref={ref} className="relative h-[340vh] bg-background">
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+      <div className="scene scene-team sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-10 w-full max-w-7xl px-6">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
             {t('subtitle')}
