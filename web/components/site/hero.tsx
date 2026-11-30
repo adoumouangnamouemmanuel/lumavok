@@ -32,17 +32,17 @@ export function Hero() {
     <section
       id="accueil"
       ref={ref}
-      className="relative flex w-full items-center justify-center overflow-hidden"
+      className="relative flex h-[75svh] min-h-[28rem] w-full items-center justify-center overflow-hidden md:h-auto md:min-h-0"
     >
       <motion.div
         style={reducedMotion ? undefined : { scale: imageScale, y: imageY }}
-        className="w-full"
+        className="h-full w-full md:h-auto"
       >
         <motion.div 
           initial={{ scale: 1.1, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.5, ease: [0.25, 1, 0.5, 1] }}
-          className="w-full"
+          className="h-full w-full md:h-auto"
         >
           <Image
             src="/hero-v5.jpeg"
@@ -51,13 +51,13 @@ export function Hero() {
             height={1080}
             sizes="100vw"
             priority
-            className="w-full h-auto"
+            className="h-full w-full object-cover object-center md:h-auto"
           />
         </motion.div>
       </motion.div>
 
       {/* Animated Greeting */}
-      <div className="absolute bottom-[20%] inset-x-4 z-10 text-center drop-shadow-md pointer-events-none" aria-live="off">
+      <div className="absolute bottom-16 inset-x-4 z-10 text-center drop-shadow-md pointer-events-none md:bottom-[20%]" aria-live="off">
         <AnimatePresence mode="wait">
           <motion.h2
             key={greetingIndex}

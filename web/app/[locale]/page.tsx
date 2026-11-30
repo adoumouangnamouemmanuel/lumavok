@@ -15,14 +15,16 @@ import { Contact } from "@/components/site/contact"
 function Cover({
   children,
   z,
+  overlapOnMobile = true,
 }: {
   children: React.ReactNode
   z: number
+  overlapOnMobile?: boolean
 }) {
   return (
     <div
       style={{ zIndex: z }}
-      className="relative -mt-[6vh] overflow-hidden rounded-t-[2.5rem] bg-background shadow-[0_-40px_80px_-24px_rgba(0,0,0,0.7)]"
+      className={`relative ${overlapOnMobile ? '-mt-[6vh]' : 'mt-0 md:-mt-[6vh]'} overflow-hidden rounded-t-[2.5rem] bg-background shadow-[0_-40px_80px_-24px_rgba(0,0,0,0.7)]`}
     >
       {children}
     </div>
@@ -50,7 +52,7 @@ export default function Page() {
       <Stack z={0}>
         <Hero />
       </Stack>
-      <Cover z={10}>
+      <Cover z={10} overlapOnMobile={false}>
         <Intro />
       </Cover>
       <Stack z={20}>
