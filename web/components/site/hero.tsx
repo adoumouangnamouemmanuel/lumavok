@@ -45,7 +45,7 @@ export function Hero() {
           className="w-full"
         >
           <Image
-            src="/hero-v1.jpeg"
+            src="/hero-v5.jpeg"
             alt={t('alt_img')}
             width={1920}
             height={1080}
