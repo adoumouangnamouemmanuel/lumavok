@@ -1,4 +1,13 @@
 {
+  "Products": {
+    "title": "Our products",
+    "description": "Explore the things we build.",
+    "realEstate": "Find your next place to call home.",
+    "hilltop": "Buy and sell in the Ashesi community.",
+    "newTab": " (opens in a new tab)",
+    "close": "Close products",
+    "footer": "Each product opens in a new tab."
+  },
   "Navbar": {
     "about": "About",
     "services": "Services",
