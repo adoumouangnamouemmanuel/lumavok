@@ -47,7 +47,7 @@ function ValueCard({
     >
       <motion.article
         style={{ scale, y }}
-        className="mx-auto flex min-h-[36vh] max-w-4xl flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-[0_-20px_60px_-30px_rgba(0,0,0,0.8)] md:min-h-[40vh] md:p-12"
+        className="mx-auto flex min-h-[36vh] max-w-4xl flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card/50 p-8 shadow-[0_-20px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm md:min-h-[40vh] md:p-12"
       >
         <div className="flex items-start justify-between gap-6">
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
@@ -95,7 +95,7 @@ export function Values() {
   ]
 
   return (
-    <section ref={ref} className="relative bg-background pb-[10vh]">
+    <section ref={ref} className="relative scene scene-values bg-background pb-[10vh]">
       <div className="mx-auto max-w-7xl px-6 pt-28 md:pt-40">
         <div className="flex flex-col gap-6">
           <motion.p
