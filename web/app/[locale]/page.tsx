@@ -11,7 +11,7 @@ import { Team } from "@/components/site/team"
 // import { Testimonials } from "@/components/site/testimonials"
 import { Contact } from "@/components/site/contact"
 
-/** Normal-flow sections rise over the previous one with a rounded lip + shadow. */
+/** Keep section edges flat so their image fades join without a visible lip. */
 function Cover({
   children,
   z,
@@ -24,7 +24,7 @@ function Cover({
   return (
     <div
       style={{ zIndex: z }}
-      className={`relative ${overlapOnMobile ? '-mt-[6vh]' : 'mt-0 md:-mt-[6vh]'} overflow-hidden rounded-t-[2.5rem] bg-background shadow-[0_-40px_80px_-24px_rgba(0,0,0,0.7)]`}
+      className={`relative ${overlapOnMobile ? '-mt-[6vh]' : 'mt-0 md:-mt-[6vh]'} bg-background`}
     >
       {children}
     </div>
