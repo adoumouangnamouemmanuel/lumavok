@@ -61,7 +61,7 @@ export function Gallery() {
 
   return (
     <section ref={ref} className="relative h-[240vh] bg-background">
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+      <div className="scene scene-gallery sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-4 px-4 md:grid-cols-3 md:gap-6">
           <Column images={colA} y={yDown} scale={scaleOut} />
           <Column images={colB} y={yUp} scale={scaleIn} />
