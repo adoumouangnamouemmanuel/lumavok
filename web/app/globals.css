@@ -197,3 +197,69 @@ button:disabled {
   cursor: not-allowed;
 }
 
+
+/* Each scene fades into the same theme surface at both edges. Isolation keeps
+   decorative layers behind content without changing sticky positioning. */
+.scene {
+  isolation: isolate;
+  background-color: var(--background);
+  --scene-wash: 84%;
+  --scene-shade: transparent;
+  --scene-blur: 0px;
+}
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--scene-shade), var(--scene-shade)), linear-gradient(color-mix(in srgb, var(--background) var(--scene-wash), transparent), color-mix(in srgb, var(--background) var(--scene-wash), transparent)), var(--scene-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--scene-blur));
+  mask-image: linear-gradient(to bottom, transparent, black min(16vh, 140px), black calc(100% - min(16vh, 140px)), transparent);
+}
+.dark .scene { --scene-wash: 44%; }
+.dark :is(.scene-intro, .scene-services, .scene-team) {
+  --scene-shade: rgb(0 0 0 / 24%);
+}
+.dark :is(.scene-process, .scene-values) {
+  --scene-shade: rgb(0 0 0 / 18%);
+}
+.dark :is(.scene-services, .scene-team) {
+  --scene-blur: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .scene { --scene-wash: 44%; }
+  :root:not(.light) :is(.scene-intro, .scene-services, .scene-team) {
+    --scene-shade: rgb(0 0 0 / 24%);
+  }
+  :root:not(.light) :is(.scene-process, .scene-values) {
+    --scene-shade: rgb(0 0 0 / 18%);
+  }
+  :root:not(.light) :is(.scene-services, .scene-team) {
+    --scene-blur: 3px;
+  }
+}
+
+/* Keep tall content sections on one calm, viewport-sized scene. */
+.scene-services::before,
+.scene-pricing::before,
+.scene-process::before,
+.scene-values::before {
+  position: sticky;
+  display: block;
+  inset: auto;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+}
+.scene-intro { --scene-image: url('/images/backgrounds/intro.webp'); }
+.scene-gallery { --scene-image: url('/images/backgrounds/gallery.webp'); }
+.scene-about { --scene-image: url('/images/backgrounds/about.webp'); }
+.scene-services { --scene-image: url('/images/backgrounds/services.webp'); }
+.scene-process { --scene-image: url('/images/backgrounds/process.webp'); }
+.scene-pricing { --scene-image: url('/images/backgrounds/pricing.webp'); }
+.scene-values { --scene-image: url('/images/backgrounds/values.webp'); }
+.scene-team { --scene-image: url('/images/backgrounds/team.webp'); }
+.scene-footer { --scene-image: url('/images/backgrounds/footer.webp'); }
