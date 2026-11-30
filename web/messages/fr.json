@@ -1,4 +1,13 @@
 {
+  "Products": {
+    "title": "Nos produits",
+    "description": "Découvrez les produits que nous créons.",
+    "realEstate": "Trouvez votre prochain chez-vous.",
+    "hilltop": "Achetez et vendez au sein de la communauté Ashesi.",
+    "newTab": " (s’ouvre dans un nouvel onglet)",
+    "close": "Fermer les produits",
+    "footer": "Chaque produit s’ouvre dans un nouvel onglet."
+  },
   "Navbar": {
     "about": "À propos",
     "services": "Services",
