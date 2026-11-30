@@ -52,9 +52,9 @@ export function Intro() {
   return (
     <section
       ref={ref}
-      className="relative mx-auto max-w-6xl overflow-hidden px-5 py-32 md:py-56"
+      className="relative scene scene-intro mx-auto w-full overflow-hidden px-5 py-32 md:py-56"
     >
-      <div className="flex flex-col gap-7 md:gap-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-7 md:gap-10">
         {lines.map((l, i) => (
           <Line key={i} index={i} line={l} progress={scrollYProgress} />
         ))}
