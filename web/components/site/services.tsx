@@ -98,7 +98,7 @@ export function Services() {
   const selectedService = services.find((s) => s.num === selectedId)
 
   return (
-    <section id="services" className="relative bg-background py-24 md:py-36">
+    <section id="services" className="relative scene scene-services bg-background py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         
         <div className="mb-16 flex flex-col items-center text-center">
