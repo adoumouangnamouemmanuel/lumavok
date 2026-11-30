@@ -45,8 +45,8 @@ export function Hero() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- Use the supplied pre-optimized WebP variants as native responsive candidates. */}
           <img
-            src="/hero/Lumavok-ordinateur.webp"
-            srcSet="/hero/Lumavok-480.webp 480w, /hero/Lumavok-800.webp 800w, /hero/Lumavok-1200.webp 1200w, /hero/Lumavok-ordinateur.webp 1664w"
+            src="/hero/Lumavok-digital-africa.webp"
+            srcSet="/hero/Lumavok-digital-africa-480.webp 480w, /hero/Lumavok-digital-africa-800.webp 800w, /hero/Lumavok-digital-africa-1200.webp 1200w, /hero/Lumavok-digital-africa.webp 1664w"
             alt={t('alt_img')}
             width={1664}
             height={936}
@@ -59,16 +59,18 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent md:h-40" />
+
       {/* Animated Greeting */}
-      <div className="absolute bottom-16 inset-x-4 z-10 text-center drop-shadow-md pointer-events-none md:bottom-[20%]" aria-live="off">
+      <div className="absolute bottom-28 inset-x-4 z-10 text-center drop-shadow-md pointer-events-none md:bottom-[28%]" aria-live="off">
         <AnimatePresence mode="wait">
           <motion.h2
             key={greetingIndex}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.5 }}
-            className="text-xl sm:text-4xl md:text-6xl font-extrabold text-white tracking-wide"
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.78, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.06, y: -4 }}
+            transition={{ duration: reducedMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-block origin-center text-xl sm:text-4xl md:text-6xl font-extrabold text-white tracking-wide"
           >
             {greetings[greetingIndex]}
           </motion.h2>
