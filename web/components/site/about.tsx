@@ -35,8 +35,9 @@ export function About() {
     <section
       id="a-propos"
       ref={ref}
-      className="relative mx-auto max-w-7xl overflow-hidden px-5 py-32 md:px-10 md:py-52"
+      className="relative scene scene-about mx-auto w-full overflow-hidden px-5 py-32 md:px-10 md:py-52"
     >
+      <div className="mx-auto max-w-7xl">
       {/* Ghost wordmark drifting behind everything */}
       <motion.span
         style={{ x: ghostX, opacity: ghostOpacity }}
@@ -159,6 +160,7 @@ export function About() {
           transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 h-px origin-left bg-gradient-to-r from-accent via-border to-transparent"
         />
+      </div>
       </div>
     </section>
   )
