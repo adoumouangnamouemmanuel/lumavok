@@ -4,6 +4,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { Link, usePathname } from '@/i18n/routing'
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { ProductLauncher } from '@/components/site/product-launcher'
 import { ModeToggle } from '@/components/site/mode-toggle'
 
 import Image from 'next/image'
@@ -11,13 +12,13 @@ import Image from 'next/image'
 function Logo({ isScrolled }: { isScrolled: boolean }) {
   return (
     <Link href="/#accueil" className="flex items-center gap-3">
-      <div className="relative h-14 w-32 sm:w-40 xl:w-56">
+      <div className="relative h-14 w-24 sm:w-40 xl:w-48">
         {/* Logo for Dark Backgrounds */}
         <Image
           src="/lumavok-logo-light-transparent.png"
           alt="Lumavok Logo"
           fill
-          sizes="(min-width: 1280px) 224px, (min-width: 640px) 160px, 128px"
+          sizes="(min-width: 1280px) 192px, (min-width: 640px) 160px, 96px"
           className={`object-contain object-left ${
             isScrolled ? 'hidden dark:block' : 'block'
           }`}
@@ -28,7 +29,7 @@ function Logo({ isScrolled }: { isScrolled: boolean }) {
           src="/lumavok-logo-dark-transparent.png"
           alt="Lumavok Logo"
           fill
-          sizes="(min-width: 1280px) 224px, (min-width: 640px) 160px, 128px"
+          sizes="(min-width: 1280px) 192px, (min-width: 640px) 160px, 96px"
           className={`object-contain object-left ${
             isScrolled ? 'block dark:hidden' : 'hidden'
           }`}
@@ -63,6 +64,7 @@ function LanguageSwitcher({ isScrolled }: { isScrolled: boolean }) {
 export function Navbar() {
   const t = useTranslations('Navbar')
   const [open, setOpen] = useState(false)
+  const [productsOpen, setProductsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
 
@@ -103,7 +105,7 @@ export function Navbar() {
     }
   }, [scrollY])
 
-  const isHidden = hidden && !open
+  const isHidden = hidden && !open && !productsOpen
   const isScrolled = scrolled || open
 
   return (
@@ -120,7 +122,7 @@ export function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 md:px-10">
         <Logo isScrolled={isScrolled} />
 
-        <ul className="hidden items-center gap-9 lg:flex">
+        <ul className="hidden items-center gap-5 xl:gap-9 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <Link
@@ -137,7 +139,8 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ProductLauncher scrolled={isScrolled} onOpenChange={setProductsOpen} />
           <LanguageSwitcher isScrolled={isScrolled} />
           <ModeToggle scrolled={isScrolled} />
           <Link
