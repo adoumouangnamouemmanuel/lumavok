@@ -1,7 +1,6 @@
 'use client'
 
 import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion'
-import Image from 'next/image'
 import { useRef, useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 
@@ -44,13 +43,17 @@ export function Hero() {
           transition={{ duration: 1.5, ease: [0.25, 1, 0.5, 1] }}
           className="h-full w-full md:h-auto"
         >
-          <Image
-            src="/hero-v5.jpeg"
+          {/* eslint-disable-next-line @next/next/no-img-element -- Use the supplied pre-optimized WebP variants as native responsive candidates. */}
+          <img
+            src="/hero/Lumavok-ordinateur.webp"
+            srcSet="/hero/Lumavok-480.webp 480w, /hero/Lumavok-800.webp 800w, /hero/Lumavok-1200.webp 1200w, /hero/Lumavok-ordinateur.webp 1664w"
             alt={t('alt_img')}
-            width={1920}
-            height={1080}
+            width={1664}
+            height={936}
             sizes="100vw"
-            priority
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center md:h-auto"
           />
         </motion.div>
