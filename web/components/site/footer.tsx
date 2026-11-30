@@ -57,7 +57,7 @@ export function Footer() {
   return (
     <footer
       ref={ref}
-      className="relative overflow-hidden border-t border-border bg-background"
+      className="relative scene scene-footer overflow-hidden border-t border-border bg-background"
     >
       <div className="mx-auto max-w-7xl px-6 pt-20">
         {/* Top: tagline + newsletter */}
